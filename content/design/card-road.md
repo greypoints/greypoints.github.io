@@ -6,6 +6,8 @@ tag: 卡牌
 order: 1
 ---
 
+[荒漠段实机展示](/road-card.html)　[个人项目](/projects.html)　[itch.io 游戏页](https://greypoints.itch.io/road-card)
+
 ## 概述
 **一句话**：坐在驾驶座上，穿过无尽的公路，用卡牌与路上的人建立联系。
 **类型**：第一人称固定视角、驾驶叙事、卡牌对话、像素低保真

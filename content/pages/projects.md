@@ -25,10 +25,14 @@ order: 1
 - 在开发初期编写了包含玩法机制以及美术设计方向的完整游戏开发文档，搭建了关卡白模
 - 作品展示：https://www.bilibili.com/video/BV16ShQeJEAf
 
-## 独立游戏项目｜策划 / 程序
+## 《卡牌公路》｜独立游戏策划 / 程序
 
-- 个人设计了一款卡牌公路旅行独立游戏，独立完成开发文档与配表，基于 Godot 进行原型开发
-- 作品展示：https://greypoints.itch.io/road-card
+- 使用 Godot 制作第一人称驾驶叙事原型。拖入油门卡上路，决定是否为路边的人停车，再用手牌打开话题。
+- 当前试玩覆盖 35 公里的荒漠段，包含四位路人、车载收音机和零件拆装。
+
+[实机展示](/road-card.html)　[策划案](/design/card-road.html)　[itch.io 游戏页](https://greypoints.itch.io/road-card)
+
+![《卡牌公路》实机：停车后在驾驶舱右侧与老赵交换卡牌、翻阅聊天](/assets/img/card-road/demo-dialogue.webp)
 
 ## 2023 吉比特高校游戏开发 GameJam｜策划兼美术 | 2023
 
