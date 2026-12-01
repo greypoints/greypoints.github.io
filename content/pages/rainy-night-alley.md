@@ -3,6 +3,10 @@ title: 雨夜横丁关卡 Demo 设计文档
 order: 3
 ---
 
+**彩盒演示 Demo**
+
+<video controls playsinline preload="metadata" width="100%" src="/assets/img/rainy-night-alley/art-demo.mp4"></video>
+
 <video controls playsinline preload="metadata" width="100%" src="/assets/img/rainy-night-alley/demo.mp4"></video>
 
 ## 设计概述
