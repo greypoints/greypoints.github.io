@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>基于飞行能力探索的关卡设计文档 · 灰点</title>
+<meta name="description" content="灰点的个人作品集：游戏拆解案、策划案存档。">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="geo" aria-hidden="true"><i class="geo-dot gd-1"></i><i class="geo-dot gd-2"></i><i class="geo-dot gd-3"></i><i class="geo-dot gd-4"></i><i class="geo-dot gd-5"></i><i class="geo-dot gd-6"></i><i class="geo-dot gd-7"></i><i class="geo-line gl-1"></i><i class="geo-line gl-2"></i></div>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/"><b>GREYPOINT</b> <span>/ 灰点</span></a>
+    <nav class="nav-links"><a class="ln" href="/">首页</a><a class="ln" href="/teardown/">拆解案</a><a class="ln on" href="/design/">策划案</a><a class="ln" href="/study/">学习记录</a><a class="ln" href="/projects.html">项目</a><a class="ln" href="/about.html">关于</a></nav>
+  </div>
+</header>
+<div class="progress"><i id="progressBar"></i></div>
+<main class="detail">
+<aside class="toc" id="toc">
+  <div class="toc-h" id="tocToggle">目录</div>
+  <nav><a class="lv2" href="#_1">一、总述</a><a class="lv3" href="#_2">核心能力：滑翔、射击、牵引</a><a class="lv3" href="#11">1.1关卡定位</a><a class="lv3" href="#12">1.2关卡背景</a><a class="lv2" href="#_3">二、核心机制</a><a class="lv3" href="#21">2.1飞行</a><a class="lv3" href="#22">2.2武器/能力</a><a class="lv3" href="#23">2.3交互物</a><a class="lv3" href="#24">2.4 边界规则</a><a class="lv2" href="#_4">三、敌人设计</a><a class="lv3" href="#31">3.1敌人类型</a><a class="lv3" href="#32">3.2敌人与环境交互</a><a class="lv2" href="#_5">四、关卡设计</a><a class="lv3" href="#41">4.1关卡草图</a><a class="lv3" href="#42">4.2关卡流程</a><a class="lv2" href="#_6">五、视觉设计</a><a class="lv3" href="#51">5.1主体场景</a></nav>
+</aside>
+<article class="doc">
+  <div class="doc-head">
+    <div class="doc-meta"><span>策划案</span><span>2026-12-09</span><span>2,327 字</span><span>约 6 分钟</span></div>
+    <h1>基于飞行能力探索的关卡设计文档</h1>
+
+
+  </div>
+  <div class="doc-body"><h2 id="_1">一、总述</h2>
+<h3 id="_2">核心能力：滑翔、射击、牵引</h3>
+<h3 id="11">1.1关卡定位</h3>
+<p>在玩家拿到飞行已熟悉基础操作的前期，辅以解谜、探索内容让玩家加强对飞行的机制理解，并在关尾获得一次核心能力加强<br />
+因此在这里重点组织垂直空间的探索，同时保证飞行能力不会破坏关卡顺序</p>
+<h3 id="12">1.2关卡背景</h3>
+<p>浮空国度的钟楼处，取回牵引枪与驾驭风的能力</p>
+<h2 id="_3">二、核心机制</h2>
+<h3 id="21">2.1飞行</h3>
+<p>在存在高低差时玩家可以展开滑翔翼（参考旷野之息、鸣潮）滑翔在空中时可以使用鼠标控制视角调整方向，同时可以冲刺、俯冲</p>
+<h4 id="211">2.1.1角色控制与摄像机</h4>
+<ul>
+<li>地面采用标准第三人称自由轨道镜头（鼠标控制视角，角色朝向移动方向，便于观察脚下与机关）；</li>
+<li>滑翔/飞行时采用“视角主导航向 + 姿态倾侧反馈”：鼠标转动镜头引导方向，机头随俯仰/转向产生平滑倾侧，速度变化驱动动态 FOV 与镜头延迟。w键前进s键刹车，ad左右倾斜</li>
+</ul>
+<h4 id="212">2.1.2起飞</h4>
+<p>满足“处于空中状态且有一定高度（如跳跃后下落或高处边缘跃出）”时按起飞键展开滑翔翼，继承当前水平速度与惯性，平滑切入滑翔状态；落地自动收翼回归地面。</p>
+<h4 id="213">2.1.3冲刺</h4>
+<p>空中按下冲刺键触发向前爆发加速，伴随短时 FOV 扩展与镜头反馈，适合跨越断层、抢过关闭前的机关或衔接俯冲动量；消耗耐力并设短冷却。</p>
+<h4 id="214">2.1.4耐力值</h4>
+<p>滑翔与冲刺共享/联动耐力槽：常规滑翔缓慢消耗，俯冲时可缓慢回升耐力，冲刺消耗固定耐力；抬升时增加耐力消耗；落地、触碰恢复节点或穿过风环时快速回充，耐力耗尽则进入低速滑行。</p>
+<h3 id="22">2.2武器/能力</h3>
+<p>因为要与飞行相结合，这里设计<strong>不需要精细操作与命中</strong>的武器，最好还要能与地图产生交互<br />
+<strong>牵引枪</strong>：<br />
+- 左键射出子弹，子弹碰到障碍炸开，产生球形推力，可以触发按钮、推动机关、破坏方块，可隔墙产生效果<br />
+- 右键：<strong>不按左键（常规牵引）</strong>：命中独立可牵引物时将其拉向玩家；命中牵引锚点时，结合飞行动力引导玩家向锚点飞行。<strong>右键时按一下左键</strong>（绳索连接）<strong>：将当前光束切换为绳索连接状态（并屏蔽左键开火），在保留飞行动力与转向空间的前提下提供距离约束/连接牵引，松开后平滑衔接飞行惯性。<br />
+- </strong>牵引的遮挡与断连规则**：锁定阶段受实心墙体与不可穿透障碍物遮挡（镂空/专用导引口除外）；连接建立后若遇短暂遮挡，保留短时间缓冲（约 <code>0.2~0.35s</code>），持续遮挡、超出最大距离或被正面障碍长时间阻挡时平滑断开并衔接当前飞行状态。</p>
+<h3 id="23">2.3交互物</h3>
+<ol>
+<li>按钮：支持受爆炸球形推力/冲击触发（如远程打亮、隔墙震动触发）与近距离交互，用于开门、升起平台或开启气流。</li>
+<li>可破坏物：如脆性石块、封锁矿/机关护罩，被左键爆炸波及后碎裂，打通垂直或水平捷径、释放内部机关或可牵引物。</li>
+<li>可牵引物：独立物体（如能量核心、配重块、可移动箱体或特殊机关组件），右键长按可拉向玩家，用于放入卡槽、改变重量/路径或带走关键物品。</li>
+<li>机关踩压板：角色或重物能进行交互，压下改变对应机关状态</li>
+<li>牵引锚点：命中牵引锚点时，结合飞行动力引导玩家向锚点飞行</li>
+<li>风场：提供固定方向浮力并回复耐力</li>
+<li>冲刺环：于飞行状态从中穿过时获得加速</li>
+</ol>
+<h3 id="24">2.4 边界规则</h3>
+<h4 id="241">2.4.1游戏进程边界条件</h4>
+<p>玩家重生：玩家落入虚空会在就近的上一个落地点重生<br />
+重要物品/道具掉落：会在初始位置刷新</p>
+<h4 id="242">2.4.2场景可破坏与不可破坏</h4>
+<ul>
+<li><strong>脆性石块：视觉上通常有</strong>裂纹、松散结构、发光核心或与周围岩壁不同的质感/颜色<strong>。被左键爆炸波及后碎裂，可产生</strong>砸落碎石**、打通捷径或露出内部机关/可牵引物。</li>
+<li>**机关护罩 ：挡在按钮、风环或通道前的可碎裂护罩，炸碎后解除封锁。</li>
+<li><strong>部分小型场景物件（如罐体/木箱/晶体，可选）</strong>：炸碎后可提供少量补给或触发局部推力，但不影响主承重结构。</li>
+<li>其余场景物品不可破坏<br />
+    视觉提醒：可破坏物明确给裂纹纹理、高亮边缘</li>
+</ul>
+<h2 id="_4">三、敌人设计</h2>
+<h3 id="31">3.1敌人类型</h3>
+<h4 id="311">3.1.1警戒型</h4>
+<p>炮塔、警卫。位置不变化，会对玩家射击子弹</p>
+<h4 id="312">3.1.2巡逻型</h4>
+<p>会飞到空中追击玩家</p>
+<h3 id="32">3.2敌人与环境交互</h3>
+<ul>
+<li>左键爆炸推力击碎<strong>可破坏石块/悬石/柱体</strong>后，生成的碎石块或坠落物具有<strong>伤害与冲击判定</strong>。</li>
+<li>若碎石砸中下方或附近的敌人，造成高额伤害甚至直接秒杀（并附带击飞/碎裂反馈），既省弹药/导能，又有很强的“借力打力”爽感。</li>
+<li><strong>其他环境联动</strong>：<ul>
+<li><strong>爆炸球形推力击退/震晕</strong>：除了炸开方块和触发按钮，爆炸推力也能把靠近边缘或高台的敌人震退、打断蓄力或推下平台/陷阱。</li>
+<li><strong>气流/机关影响敌人</strong>：部分气流、升降台或开关机关也可作用于敌人（如吹偏、阻挡或配合机关清场）。</li>
+</ul>
+</li>
+</ul>
+<h2 id="_5">四、关卡设计</h2>
+<h3 id="41">4.1关卡草图</h3>
+<figure><img alt="617" src="/assets/img/flight-exploration/b0ca587254b5593dd303f6d6ddf8f9fc_720.png" /></figure>
+<h3 id="42">4.2关卡流程</h3>
+<h4 id="421">4.2.1初始教学阶段</h4>
+<ol>
+<li>初始：在手边获得飞行翼与滑翔，通过滑翔前往钟楼底层</li>
+<li>在钟楼底层获得牵引枪，仅解锁冲击炮能力，能打碎面前的破门</li>
+<li>通过破门上楼，出现按钮与对应门，冲击炮可以触发按钮开门</li>
+<li>出现敌人，通过冲击炮解决敌人（此时场景中有可被移动的箱子）</li>
+<li>击败敌人按按钮开门，获得视野揭示</li>
+</ol>
+<h4 id="422">4.2.2获得新能力阶段</h4>
+<ol>
+<li><strong>获得牵引能力</strong>并使用牵引触发机关</li>
+<li>结合冲击与牵引能力解谜</li>
+<li>使用牵引能力移动</li>
+<li>结合飞行与冲击炮做小型战斗设计</li>
+<li><strong>获得冲刺</strong>并利用飞行与冲刺穿过<strong>钟楼</strong>上方前往下一区域</li>
+</ol>
+<h4 id="423">4.2.3结合能力阶段</h4>
+<ol>
+<li>在神殿区域完成解谜</li>
+</ol>
+<h4 id="424boss">4.2.4综合验证与boss战</h4>
+<ol>
+<li>以解谜为主的飞行中boss战，完成后转场传送到下一区域</li>
+</ol>
+<h2 id="_6">五、视觉设计</h2>
+<h3 id="51">5.1主体场景</h3>
+<p>钟楼、浮空岛、教堂<br />
+<strong>远景核心地标（Weenie）</strong>：全关随时抬头就能辨认的主地标；<br />
+<strong>交互物视觉规范</strong><br />
+参考图</p>
+<figure><img alt="" src="/assets/img/flight-exploration/Pasted%20image%2020261209152144.png" /></figure>
+<figure><img alt="" src="/assets/img/flight-exploration/Pasted%20image%2020261209152219.png" /></figure></div>
+  <div class="doc-foot">
+    <div><a class="ln" href="card-road.html">← 《卡牌公路》设计文档</a></div>
+    <a class="back ln" href="./">DESIGN DOC 列表 ↑</a>
+    <div></div>
+  </div>
+</article>
+</main>
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="foot-brand"><b>GREYPOINT</b> / 灰点</div>
+    <div class="foot-meta">
+      <span>18272287614@163.com</span>
+      <span>微信：Grey_spot</span>
+      <span>更新于 2026-12-09</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/main.js" defer></script>
+</body>
+</html>
