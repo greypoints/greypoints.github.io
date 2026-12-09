@@ -3,6 +3,8 @@ title: 基于飞行能力探索的关卡设计文档
 date: 2026-12-09
 ---
 
+<video controls playsinline preload="metadata" width="100%" aria-label="飞行玩法验证" src="/assets/img/flight-exploration/demo.mp4"></video>
+
 ## 一、总述
 ### 核心能力：滑翔、射击、牵引
 ### 1.1关卡定位
